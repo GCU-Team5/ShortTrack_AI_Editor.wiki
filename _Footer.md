@@ -1,3 +1,9 @@
+# Abstract
+
+With the spread of smartphones and the Internet, the demand for sports highlights is growing.
+In addition, users want highlights of their favorite sports events to be uploaded more quickly right after the game.
+Editing highlight videos immediately after the game takes a lot of time, labor, and money, so we thought of developing an AI highlight editor to reduce these costs. We've devleoped the program within 3 modules which are Object Detection, STT, OCR. 
+
 # Team Structure
 
 **Total Team Size**: [4 members]
@@ -10,4 +16,10 @@
 | OCR module        | Dong Seob Lee | dongxieli@kakao.com |
 
 # System Architecture
-![image](https://user-images.githubusercontent.com/87708360/234625822-4f39d03a-c57f-4a31-9e15-5cca2c410652.png)
+![image](https://user-images.githubusercontent.com/87708360/234641008-7bcb9bf7-69d8-4b02-928e-37558673a1a6.png)
+
+The structure of our implemented program are above.
+If you put the original short track video as an input, the video is divided into frames and then these frames are passed to the object detection, OCR, and STT modules.
+Afterwards, each module stores and returns highlight element scores for each frame, and the scores are combined in the score analysis part.
+Also, after onehot encoding the results of the module in the XGBoost part, whether it is a highlight event is classified and predicted as 0,1.
+Afterwards, the results of these two parts are combined to determine the final highlight frame index, and the frames are combined to make the final output video.
