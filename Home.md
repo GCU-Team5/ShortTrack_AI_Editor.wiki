@@ -25,3 +25,32 @@ If you put the original short track video as an input, the video is divided into
 Afterwards, each module stores and returns highlight element scores for each frame, and the scores are combined in the score analysis part.
 Also, after onehot encoding the results of the module in the XGBoost part, whether it is a highlight event is classified and predicted as 0,1.
 Afterwards, the results of these two parts are combined to determine the final highlight frame index, and the frames are combined to make the final output video.
+
+
+# How to Use
+**1. git clone our project**
+   
+
+     $ git clone https://github.com/GCU-Team5/ShortTrack_AI_Editor.git
+
+
+
+**2. git clone Yolov5 on same path**
+   
+
+     $ git clone https://github.com/ultralytics/yolov5.git
+
+
+**3. Install required packages for yolov5**
+   
+
+     $ pip install -r requirements.txt
+
+
+**4. Also install our required packages**
+
+
+**5. API key setting **
+
+
+python startUI.py
