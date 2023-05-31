@@ -27,11 +27,63 @@ Also, after onehot encoding the results of the module in the XGBoost part, wheth
 Afterwards, the results of these two parts are combined to determine the final highlight frame index, and the frames are combined to make the final output video.
 
 # Used technologies
-1. Object Detection
 
-2. OCR
+## 1. Object Detection
 
-3. STT
+The object detection is used to detect specific objects(Skating/ Fall down/ Start/ Finsh) in ShortTrack videos using the YOLOv5 model. This code allows you to specify a target object to detect and a threshold for the confidence of detection. It uses the Torch library for deep learning and image processing.
+
+### Prerequisites
+
+- Python
+- PyTorch
+- Torchvision
+- YOLOv5
+
+### Installation
+
+To use the ShortTrack object detection code, follow these steps:
+
+1. Install Python if it is not already installed.
+
+2. Install the required Python packages by running the following command:
+
+3. Clone the YOLOv5 repository by running the following command:
+     $ git clone https://github.com/ultralytics/yolov5.git
+
+4. Change to the YOLOv5 directory:
+     $ cd yolov5
+
+5. Download the pre-trained YOLOv5 model weights by running the following command:
+     $ wget https://github.com/ultralytics/yolov5/releases/download/v5.0/best.pt
+
+6. Define the target object and detection threshold:
+     $ target = 'fall_down'  # Target object
+     $ threshold = 0.7  # Detection threshold
+
+7. Interpret the results:
+
+The scores variable contains the object detection scores for each frame in the video. Each score represents the number of instances of the target object detected in the corresponding frame.
+
+You can process the scores further based on your requirements.
+
+Notes
+Make sure to have the required dependencies installed before running the code.
+
+The code assumes that the ShortTrack videos are stored in the ./images/temp/ directory. You may need to modify the file paths according to your specific setup.
+
+The code uses a pre-trained YOLOv5 model (best.pt) for object detection. If you want to use a different model or train your own model, refer to the YOLOv5 documentation for instructions.
+
+The code currently supports the following target objects: 'fall_down', 'skating', 'start', 'finish'. You can modify the target_id_to_name and target_name_to_id dictionaries to include additional target objects if needed.
+
+Feel free to experiment with different target objects and thresholds to achieve the desired object detection results.
+
+
+
+
+
+## 2. OCR
+
+## 3. STT
 
 ## Required Libraries ##
 The code imports the following necessary libraries:
