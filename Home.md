@@ -26,6 +26,7 @@ Afterwards, each module stores and returns highlight element scores for each fra
 Also, after onehot encoding the results of the module in the XGBoost part, whether it is a highlight event is classified and predicted as 0,1.
 Afterwards, the results of these two parts are combined to determine the final highlight frame index, and the frames are combined to make the final output video.
 
+# Used technologies
 
 # How to Use
 **1. git clone our project**
