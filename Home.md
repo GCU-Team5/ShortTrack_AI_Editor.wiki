@@ -27,6 +27,15 @@ Also, after onehot encoding the results of the module in the XGBoost part, wheth
 Afterwards, the results of these two parts are combined to determine the final highlight frame index, and the frames are combined to make the final output video.
 
 # Used technologies
+1. Object Detection
+
+2. OCR
+
+3. STT
+
+4. Frame editing
+
+
 
 # How to Use
 **1. git clone our project**
