@@ -1,4 +1,4 @@
-Welcome to the ShortTrack_AI_Editor wiki!
+**Welcome to the ShortTrack AI Editor Wiki!**
 
 # Abstract
 
