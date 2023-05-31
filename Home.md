@@ -15,7 +15,7 @@ Editing highlight videos immediately after the game takes a lot of time, labor, 
 | Frame edit, GUI         | Dong Min Kim  | ihaha424@gachon.ac.kr  |
 | Object Detection          | Yae Chan Kim  | yckim19@naver.com |
 | STT module          | Min Gue Park  | kokocom0113@gachon.ac.kr |
-| OCR module        | Dong Seob Lee | dongxieli@kakao.com |
+| OCR module        | Dong Seop Lee | dongxieli@kakao.com |
 
 # System Architecture
 ![image](https://user-images.githubusercontent.com/87708360/234641008-7bcb9bf7-69d8-4b02-928e-37558673a1a6.png)
