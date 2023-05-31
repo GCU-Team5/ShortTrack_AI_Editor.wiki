@@ -85,7 +85,7 @@ A client for the Google Cloud Vision API is created using **'vision.ImageAnnotat
 
 The code uses the **'glob'** module to get a list of image file paths in a specific directory.
 
-* A loop is initiated to process each image:
+A loop is initiated to process each image:
 
 * The image file is read and its content is stored in the **'content'** variable.
 
