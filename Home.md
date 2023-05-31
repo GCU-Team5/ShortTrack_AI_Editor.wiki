@@ -64,3 +64,53 @@ Afterwards, the results of these two parts are combined to determine the final h
 
 
 python startUI.py
+
+# 2. OCR (Optical Character Recognition)
+
+**OCR (Optical Character Recognition) using the Google Cloud Vision API**
+
+OCR (Optical Character Recognition) using the Google Cloud Vision API extracts text from images. 
+It processes a series of images and analyzes the extracted text to find specific keywords related to short track speed skating race results.
+The required libraries are imported: 
+* **'pytesseract'** for OCR.
+* **'glob'** for file handling.
+* **'cv2'** for image processing.
+* **'google.cloud.vision'** for the Google Cloud Vision API.
+
+The function **'ocr_recognition'** is defined. It takes a parameter **'count'** which represents the number of frames to process.
+
+The Google Cloud Vision API credentials are set using the **'os.environ'** function.
+
+A client for the Google Cloud Vision API is created using **'vision.ImageAnnotatorClient()'**.
+
+The code uses the **'glob'** module to get a list of image file paths in a specific directory.
+
+* A loop is initiated to process each image:
+
+* The image file is read and its content is stored in the **'content'** variable.
+
+* An instance of **'vision.Image'** is created using the image content.
+
+* The **'client.text_detection'** function is called with the image to perform OCR and extract text annotations.
+
+* The extracted text is stored in the **'texts'** variable.
+
+* The content is processed and relevant information such as lap times, rankings, and other keywords are extracted and stored in variables.
+
+* A score is calculated based on the extracted information, and the score is added to a list.
+
+After processing all the images, the function **'rankingChangeScore'** is called to calculate the score for any ranking changes that occurred during the race.
+
+The final score list and the xg list (a list indicating whether a ranking change occurred in each frame) are returned.
+
+In the **__main__** block, the **'ocr_recognition'** function is called.
+
+You need to have the required libraries installed and provide valid Google Cloud Vision API credentials. <br>
+Make sure to replace the placeholder JSON file path in the code with the actual path to your credentials file.
+
+
+
+
+
+
+
