@@ -83,7 +83,7 @@ Feel free to experiment with different target objects and thresholds to achieve 
 
 ## 2. OCR (Optical Character Recognition)
 
-### OCR (Optical Character Recognition) using the Google Cloud Vision API
+### Google Cloud Vision API
 
 OCR (Optical Character Recognition) using the Google Cloud Vision API extracts text from images. 
 It processes a series of images and analyzes the extracted text to find specific keywords related to short track speed skating race results.
