@@ -33,6 +33,40 @@ Afterwards, the results of these two parts are combined to determine the final h
 
 3. STT
 
+## Required Libraries ##
+The code imports the following necessary libraries:
+- os
+- json
+- io
+- google.cloud.storage
+- google.cloud.speech
+- scipy.io.wavfile
+- numpy
+- matplotlib.pyplot
+- moviepy.editor
+
+## Functions ##
+The code defines the following functions:
+1. `Frequency_score(keyword_time, frame_time, frame_freq)`: This function calculates the frequency score based on provided keyword time information, frame time, and frame frequency.
+2. `keyword_detection(word_time, frame_time)`: This function calculates the speech-to-text (STT) score based on provided word time information and frame time.
+
+## Main Function (STT_detection) ##
+The main function, `STT_detection`, performs the following steps:
+1. Convert a video file (mp4) into a WAV audio file using the `moviepy.editor` library.
+2. Read the WAV file using `scipy.io.wavfile` to obtain the sample rate and audio data.
+3. Calculate the time and frequency information from the audio data.
+4. Set up the necessary credentials for using the Google Cloud Speech-to-Text API.
+5. Upload the WAV file to Google Cloud Storage.
+6. Perform speech-to-text conversion using the Google Cloud Speech-to-Text API and extract word time offsets.
+7. Categorize the word time offsets based on predefined keyword lists (keyword, keyword2, keyword3) and store them in separate lists (word_time, word_time2, word_time3).
+8. Call the `keyword_detection` and `Frequency_score` functions to calculate the scores for each frame of the video based on the word time offsets and frequency information.
+9. Calculate the total score for each frame by summing the scores from different categories (score, score2, score3, score4).
+10. Print the total score.
+11. Return the total score and a list (xg_list) that represents the presence of keywords and frequency information for each frame.
+
+Note: The code you provided does not include the implementation for writing the wiki. Please provide more details on how you want the wiki to be generated or written.
+
+
 4. Frame editing
 
 
