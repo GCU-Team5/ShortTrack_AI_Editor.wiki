@@ -83,12 +83,12 @@ Feel free to experiment with different target objects and thresholds to achieve 
 
 ## 2. OCR (Optical Character Recognition)
 
-**OCR (Optical Character Recognition) using the Google Cloud Vision API**
+###OCR (Optical Character Recognition) using the Google Cloud Vision API
 
 OCR (Optical Character Recognition) using the Google Cloud Vision API extracts text from images. 
 It processes a series of images and analyzes the extracted text to find specific keywords related to short track speed skating race results.
 The required libraries are imported: 
-* **'pytesseract'** for OCR.
+
 * **'glob'** for file handling.
 * **'cv2'** for image processing.
 * **'google.cloud.vision'** for the Google Cloud Vision API.
@@ -127,7 +127,7 @@ Make sure to replace the placeholder JSON file path in the code with the actual 
 
 ## 3. STT
 
-## Required Libraries ##
+### Required Libraries 
 The code imports the following necessary libraries:
 - os
 - json
@@ -139,12 +139,12 @@ The code imports the following necessary libraries:
 - matplotlib.pyplot
 - moviepy.editor
 
-## Functions ##
+### Functions
 The code defines the following functions:
 1. `Frequency_score(keyword_time, frame_time, frame_freq)`: This function calculates the frequency score based on provided keyword time information, frame time, and frame frequency.
 2. `keyword_detection(word_time, frame_time)`: This function calculates the speech-to-text (STT) score based on provided word time information and frame time.
 
-## Main Function (STT_detection) ##
+### Main Function (STT_detection) 
 The main function, `STT_detection`, performs the following steps:
 1. Convert a video file (mp4) into a WAV audio file using the `moviepy.editor` library.
 2. Read the WAV file using `scipy.io.wavfile` to obtain the sample rate and audio data.
@@ -161,7 +161,52 @@ The main function, `STT_detection`, performs the following steps:
 Note: The code you provided does not include the implementation for writing the wiki. Please provide more details on how you want the wiki to be generated or written.
 
 
-4. Frame editing
+## 4. Frame editing
+**Video Divided, Merge, and Highlight Extraction**
+
+Frame editing part divides a video into frames, merges the frames back into a video, and extracts highlights from the video.
+
+### Video Division
+
+The first step is to divide the video into frames. This is done by calling the `divide_video()` function. The `divide_video()` function takes two arguments: the input video file and the output directory. The output directory will contain the divided frames.
+
+The `divide_video()` function uses the `ffmpeg` library to divide the video into frames. The `ffmpeg` library is a free and open-source cross-platform multimedia framework.
+
+The `divide_video()` function uses the following steps to divide the video into frames:
+
+1. Open the input video file.
+2. Get the video frame rate.
+3. Create a new directory for the output frames.
+4. For each frame in the input video file:
+    * Write the frame to the output directory.
+
+### Video Merging
+
+The next step is to merge the frames back into a video. This is done by calling the `merge_video()` function. The `merge_video()` function takes two arguments: the input directory and the output video file. The output video file will contain the merged frames.
+
+The `merge_video()` function uses the `ffmpeg` library to merge the frames back into a video.
+
+The `merge_video()` function uses the following steps to merge the frames back into a video:
+
+1. Open the input directory.
+2. Get the list of frames in the input directory.
+3. Create a new video file for the output video.
+4. For each frame in the input directory:
+    * Write the frame to the output video.
+
+### Highlight Extraction
+
+The final step is to highlights from the video. This is done by calling the `highlights()` function. The `highlights()` function takes two arguments: the input video file and the output directory. The output directory will contain the extracted highlights.
+
+The `highlights()` function uses the following steps to highlights from the video:
+
+1. Divide the video into frames.
+2. Send the divided frames to each module.
+3. Collect the scores from each module.
+4. Process the XGBoost data.
+5. Select a certain score or higher as a highlight element based on the extracted highlight score.
+6. Merge the video.
+7. Produce a highlight image.
 
 
 
