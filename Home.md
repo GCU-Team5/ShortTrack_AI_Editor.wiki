@@ -18,7 +18,7 @@ Editing highlight videos immediately after the game takes a lot of time, labor, 
 | OCR module        | Dong Seop Lee | dongxieli@kakao.com |
 
 # System Architecture
-![image](https://user-images.githubusercontent.com/87708360/234641008-7bcb9bf7-69d8-4b02-928e-37558673a1a6.png)
+<img src="https://user-images.githubusercontent.com/87708360/234641008-7bcb9bf7-69d8-4b02-928e-37558673a1a6.png" width="800" height="500">
 
 The structure of our implemented program are above.
 If you put the original short track video as an input, the video is divided into frames and then these frames are passed to the object detection, OCR, and STT modules.
@@ -26,11 +26,19 @@ Afterwards, each module stores and returns highlight element scores for each fra
 Also, after onehot encoding the results of the module in the XGBoost part, whether it is a highlight event is classified and predicted as 0,1.
 Afterwards, the results of these two parts are combined to determine the final highlight frame index, and the frames are combined to make the final output video.
 
+
+# Web version
+
+<img src="https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/ceb3d8cc-96dd-4faf-9b13-67a973ace3f1" width="800" height="500">
+
+
+
 # Used technologies
 
 ## 1. Object Detection
+<img src="https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/d22d235f-ecb1-4e31-87a2-f783c09959cc" width="800" height="500">
 
-![object Detection](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/d22d235f-ecb1-4e31-87a2-f783c09959cc)
+
 
 
 The object detection is used to detect specific objects(Skating/ Fall down/ Start/ Finsh) in ShortTrack videos using the YOLOv5 model. This code allows you to specify a target object to detect and a threshold for the confidence of detection. It uses the Torch library for deep learning and image processing.
@@ -86,7 +94,9 @@ Feel free to experiment with different target objects and thresholds to achieve 
 
 ## 2. OCR (Optical Character Recognition)
 
-![ocr](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/d4eb6de6-8c6b-4e31-a823-87b2756041d0)
+<img src="https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/d4eb6de6-8c6b-4e31-a823-87b2756041d0" width="800" height="500">
+
+
 
 
 ### Google Cloud Vision API
@@ -132,9 +142,7 @@ Make sure to replace the placeholder JSON file path in the code with the actual 
 
 
 ## 3. STT
-
-![stt](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/716f6704-0c85-458a-ab94-7ad4a23a1b66)
-
+<img src="https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/716f6704-0c85-458a-ab94-7ad4a23a1b66" width="800" height="500">
 
 ### Required Libraries 
 The code imports the following necessary libraries:
@@ -182,7 +190,7 @@ Finally, we used the trained XGBoost model to predict whether the current frame 
 
 
 ## 5. Frame editing
-![Frame editing](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/4d7fdeb1-1f22-4ae4-ad2c-e64a33f6670c)
+<img src="https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/4d7fdeb1-1f22-4ae4-ad2c-e64a33f6670c" width="800" height="500">
 
 
 **Video Divided, Merge, and Highlight Extraction**
