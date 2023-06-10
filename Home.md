@@ -169,8 +169,19 @@ The main function, `STT_detection`, performs the following steps:
 
 Note: The code you provided does not include the implementation for writing the wiki. Please provide more details on how you want the wiki to be generated or written.
 
+## 4. XGBoost Algorithm
 
-## 4. Frame editing
+Also, we tried to make our highlight extraction algorithm as close as possible to broadcasters' highlight videos. However, when we manually modify the weights of the algorithm to exactly match the broadcaster's standards, it was difficult to determine whether we were improving the algorithm correctly because we judged only based on our own subjectivity. To solve this, we used XGBoost, a machine learning algorithm, to make it possible for us to extract highlight videos according to the broadcaster's standards.
+
+<img src="https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/87708360/b252a27e-36cf-4ec2-98ed-c40564272e38" width="800" height="500">
+
+
+we made the various highlight extraction elements we use into a feature, encode the feature with 0 and 1 in the original game video, and answer whether the frame was an important event included in the broadcaster's highlight video. We created training data by labeling it with labels 0 and 1, and trained XGboost model based on it.
+Finally, we used the trained XGBoost model to predict whether the current frame is included in the highlight video, and added this as one of the highlight criteria to improve our extraction criteria and accuracy.
+
+
+
+## 5. Frame editing
 ![Frame editing](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/4d7fdeb1-1f22-4ae4-ad2c-e64a33f6670c)
 
 
