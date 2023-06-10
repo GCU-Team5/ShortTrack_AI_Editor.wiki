@@ -30,6 +30,9 @@ Afterwards, the results of these two parts are combined to determine the final h
 
 ## 1. Object Detection
 
+![object Detection](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/d22d235f-ecb1-4e31-87a2-f783c09959cc)
+
+
 The object detection is used to detect specific objects(Skating/ Fall down/ Start/ Finsh) in ShortTrack videos using the YOLOv5 model. This code allows you to specify a target object to detect and a threshold for the confidence of detection. It uses the Torch library for deep learning and image processing.
 
 ### Prerequisites
@@ -83,6 +86,9 @@ Feel free to experiment with different target objects and thresholds to achieve 
 
 ## 2. OCR (Optical Character Recognition)
 
+![ocr](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/d4eb6de6-8c6b-4e31-a823-87b2756041d0)
+
+
 ### Google Cloud Vision API
 
 OCR (Optical Character Recognition) using the Google Cloud Vision API extracts text from images. 
@@ -127,6 +133,9 @@ Make sure to replace the placeholder JSON file path in the code with the actual 
 
 ## 3. STT
 
+![stt](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/716f6704-0c85-458a-ab94-7ad4a23a1b66)
+
+
 ### Required Libraries 
 The code imports the following necessary libraries:
 - os
@@ -162,6 +171,9 @@ Note: The code you provided does not include the implementation for writing the 
 
 
 ## 4. Frame editing
+![Frame editing](https://github.com/GCU-Team5/ShortTrack_AI_Editor/assets/105492261/4d7fdeb1-1f22-4ae4-ad2c-e64a33f6670c)
+
+
 **Video Divided, Merge, and Highlight Extraction**
 
 Frame editing part divides a video into frames, merges the frames back into a video, and extracts highlights from the video.
